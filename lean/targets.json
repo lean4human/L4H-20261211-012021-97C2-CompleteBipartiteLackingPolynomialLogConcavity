@@ -24,6 +24,30 @@
           "value": "该猜想将原文已经证明的两个完全二部图特殊族推广到全部指定大小的完全二部图，探究随机复发配置的亏缺数分布是否始终具有对数凹性。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient comes from the unique maximal stable configuration. Index zero is excluded from comparisons, and at the degree and above the next coefficient is zero.",
+        "correspondence": {
+          "conclusion": "At every interior index the squared coefficient is at least the product of its immediate neighbours. The result is universally quantified over the graph sizes.",
+          "correspondence": "Optional indices include the first-part sink in the orientation domain. Filter cardinalities give outgoing degrees and coefficient counts. Natural subtraction used for the exponent and the predecessor is exact under the respective bounds.",
+          "definitions": "A stable configuration is bounded by the degree at every non-sink vertex. Recurrence means compatibility with one orientation of all edges. The total lacking number gives the exponent, and coefficients count configurations with that exponent.",
+          "hypotheses": "Both part sizes are integers of at least two and the sink is in the first part. The finite configuration values incorporate the degree bounds. One orientation must serve both sets of non-sink vertices.",
+          "reviewer": "site-review-jqqXSQZ5aoo3zRcImIz2c1xWFwTbKjnxiHAXjeN-vrY",
+          "scope": "The target covers all of Conjecture 13 item i, including the two families already proved in Theorem 12. Item ii has its own unimodality conclusion and Question 6 compares only total counts.",
+          "source_statement": "Page nine of the fixed Alofi and Dukes preprint states Conjecture 13 item i for every pair of part sizes at least two. The definition on page eight specifies the adjacent coefficient inequality for all interior indices."
+        },
+        "dependencies": "The mathematical specification uses Definition 1, Theorem 2, Definition 3, Proposition 4, and the page eight definition of log-concavity. The frozen definition imports Mathlib and implements the finite counts directly.",
+        "domains": "Graph sizes and coefficient indices are natural numbers. Stable configurations are finite functions into the strict nonnegative degree ranges, and orientations are Boolean functions on all cross pairs.",
+        "evidence": {
+          "audit_sha256": "7120f54e836219b832e3a97878517f2520590cb7e36ca5343783de1c411dfe13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6399658d4de2fde911c491c153cf9fadca7d5546a0ea306c3c58354c4ddf8d4b"
+        },
+        "nonvacuity": "The graph family contains the pair of sizes two and three, whose quadratic in Table 2 has an interior comparison. The maximal stable configuration is recurrent in all allowed graphs using the orientation from the sink to the second part and from the second part to the other first-part vertices.",
+        "preparer": "site-publication-7a69511e360451af71650093af2e658c6dc9f3aa",
+        "reviewer": "site-review-jqqXSQZ5aoo3zRcImIz2c1xWFwTbKjnxiHAXjeN-vrY",
+        "source_sha256": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8",
+        "target_digest": "699092002e507bea98443444e8535ba038ee65bfd44a162da1681ee7e316d97d"
+      },
       "source": {
         "authors": [
           "Amal Alofi",
@@ -35,7 +59,7 @@
         "revision": "7a69511e360451af71650093af2e658c6dc9f3aa",
         "sha256": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "699092002e507bea98443444e8535ba038ee65bfd44a162da1681ee7e316d97d"
     }
   }

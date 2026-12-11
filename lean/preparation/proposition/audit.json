@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first part still has one non-sink vertex when m is two. The second part still has two vertices when n is two.",
+      "clause": "graph-and-sink",
+      "conclusion": "The encoding has m vertices in the first part, n in the second, and one distinguished first-part sink. Relabelling within the first part sends any choice of sink to the encoded sink.",
+      "definitions": "The first part consists of the sink represented by none and the remaining first-part vertices represented by some. The second part is indexed by the finite type of size n, and each cross pair gives one edge.",
+      "dependencies": "The finite types and the optional index are supplied by the Lean environment. The cross-pair representation directly describes the complete bipartite graph.",
+      "hypotheses": "Both sizes are at least two. Natural numbers with these lower bounds give exactly the integer pairs required by the manuscript.",
+      "nonvacuity": "The pair of sizes two and two satisfies both bounds and gives a complete bipartite graph with three non-sink vertices.",
+      "quantifiers": "The two graph parameters are universally and independently quantified before all local definitions.",
+      "scope_and_credit": "Alofi and Dukes specify the first-part sink on page three and quantify the two sizes in Conjecture 13 on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and degree minus one are both permitted. A grain count equal to the degree is outside the relevant finite type.",
+      "clause": "stable-configurations",
+      "conclusion": "The product of function types is precisely the finite set of stable assignments with the distinguished vertex omitted.",
+      "definitions": "First-part vertices have degree n and second-part vertices have degree m. Each finite value type imposes nonnegativity and its strict upper bound.",
+      "dependencies": "Stability uses the degrees of the complete bipartite graph and the finite natural index types on the two parts.",
+      "hypotheses": "The two degree bounds are positive by the assumptions on the part sizes. The sink has no configuration component.",
+      "nonvacuity": "The all-zero assignment and the assignment of degree minus one at each non-sink vertex both belong to the stable configuration domain.",
+      "quantifiers": "A stable configuration specifies one grain count at every first-part non-sink vertex and every second-part vertex.",
+      "scope_and_credit": "The stable-state convention appears on page two of Alofi and Dukes. Page three explains its choice of threshold relative to Chan, Marckert and Selig.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first-part sink row participates in every column test, and it is absent from the first-part vertex tests.",
+      "clause": "stochastic-recurrence",
+      "conclusion": "Indegree plus outdegree equals the degree at each vertex. The indegree being at least the degree minus the grain count is therefore equivalent to the outdegree being at most the grain count.",
+      "definitions": "True marks an edge directed from the first part to the second. False marks the reverse. Thus true entries count outgoing edges in a non-sink row, and false entries count outgoing edges in a column.",
+      "dependencies": "The equivalence uses Definition 1 and Theorem 2, with the outdegree formulation given by Proposition 4 and its proof on pages three and four.",
+      "hypotheses": "The configuration already satisfies stability. The compatibility checks apply to every non-sink vertex and the orientation includes every edge incident to the sink.",
+      "nonvacuity": "Direct the sink edges toward the second part and all other edges toward the first part. With maximal grain counts the first-part outdegrees are zero and the second-part outdegrees are one less than their degrees.",
+      "quantifiers": "For a given configuration a single orientation witnesses both universal vertex tests simultaneously.",
+      "scope_and_credit": "Alofi and Dukes credit the recurrence criterion to Chan, Marckert and Selig and state the threshold convention used by this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sink contributes no summand. At a vertex with maximal grains the summand is zero, and at a vertex with zero grains it is one less than its degree.",
+      "clause": "total-lacking-number",
+      "conclusion": "The sum supplies the exponent of the monomial contributed by a recurrent configuration in the manuscript.",
+      "definitions": "The deficiency at a vertex is its degree minus its grain count minus one. The two sums use the proper degree for each part.",
+      "dependencies": "This exponent uses the degree assignment and the same stable configuration type as the recurrence predicate.",
+      "hypotheses": "The strict bounds built into the stable domain make each summand nonnegative and keep the natural subtraction equal to the integer difference.",
+      "nonvacuity": "The maximal stable configuration gives total zero. Since its compatibility has a witness, the polynomial has a constant term.",
+      "quantifiers": "For each stable configuration the sum ranges over all first-part non-sink vertices and all second-part vertices.",
+      "scope_and_credit": "Definition 3 on page three attributes the lacking number and the generating polynomial to Chan, Marckert and Selig.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty filter gives coefficient zero, in particular above the degree. Index zero counts the maximal stable configuration alone.",
+      "clause": "coefficient-count",
+      "conclusion": "The computed cardinality is the nonnegative integer coefficient specified by the original generating function.",
+      "definitions": "The coefficient of degree k counts exactly the recurrent configurations whose total lacking number equals k, since each contributes one monomial with coefficient one.",
+      "dependencies": "Coefficient extraction from the sum in Definition 3 is implemented by filtering and cardinality on a finite set.",
+      "hypotheses": "The finite product of stable assignments and the existence-based recurrence predicate give a finite set with each compatible configuration counted once.",
+      "nonvacuity": "The compatible maximal stable configuration gives constant coefficient one and makes the degree of the polynomial well-defined.",
+      "quantifiers": "Each nonnegative index is evaluated on the same finite set of stable configurations.",
+      "scope_and_credit": "The extraction notation in the manuscript simply names the coefficients whose log-concavity is asserted in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded. At and beyond the degree the next coefficient is zero, so those comparisons hold automatically.",
+      "clause": "adjacent-coefficient-inequality",
+      "conclusion": "The adjacent product is at most the middle square. This is the positive log-concavity assertion and agrees with the nonnegative difference in the source definition.",
+      "definitions": "The middle coefficient is squared, and the product on the other side uses the immediate predecessor and successor.",
+      "dependencies": "The conclusion depends on the coefficient construction and the page eight definition of log-concavity. No source theorem is assumed.",
+      "hypotheses": "The strict lower bound on the index ensures the predecessor is the integer index one smaller. The natural coefficients preserve the order comparison.",
+      "nonvacuity": "Table 2 gives a quadratic for first part two and second part three, so the quantified interior comparison can be nonempty.",
+      "quantifiers": "For every allowed graph pair the inequality is asserted at each positive index, which includes every interior index of its coefficient sequence.",
+      "scope_and_credit": "This is the complete assertion of Alofi and Dukes in Conjecture 13 item i on page nine, including both families covered by Theorem 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This covers the top coefficient itself as well as higher indices. A polynomial with no interior index introduces only automatic comparisons.",
+      "clause": "zero-extension",
+      "conclusion": "The interior comparisons imply the extra comparisons because their adjacent products are zero. The all-positive-index comparisons imply the interior comparisons by restriction.",
+      "definitions": "The coefficient filter defines the usual zero extension of the finite coefficient sequence because its exponents come from a finite set.",
+      "dependencies": "The equivalence uses finite support of the count and nonnegativity of the natural coefficients.",
+      "hypotheses": "The maximal stable configuration makes the polynomial nonzero, so its degree is determined by the largest exponent with a nonzero count.",
+      "nonvacuity": "The finite count has a nonzero constant term, and the source examples include both a linear case and cases with a genuine interior index.",
+      "quantifiers": "For each graph, the final Lean binder ranges over the positive natural numbers and the source condition restricts to interior indices.",
+      "scope_and_credit": "Zero extension is a representation choice for the source definition on page eight. It imposes the same proof obligation for item i.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes the intersection of the two proved families and does not add either of their equalities as an assumption.",
+      "clause": "scope-of-special-cases",
+      "conclusion": "The result sought is a uniform adjacent coefficient inequality across the entire range of Conjecture 13 item i.",
+      "definitions": "The polynomial is attached to the complete bipartite graph with the sink in the first part throughout the two families and the general range.",
+      "dependencies": "Theorem 12 and the small computations are evidence in the source. The Lean target introduces no dependency on them.",
+      "hypotheses": "The bounds admit both families covered by Theorem 12 and every pair with both sizes at least three.",
+      "nonvacuity": "The pair with both parts of size three lies in the conjectured general range outside the two families, and the source lists it as a computed example.",
+      "quantifiers": "The universal quantifiers cover all pairs with both sizes at least two, including the pairs with one size exactly two.",
+      "scope_and_credit": "Theorem 12 and Conjecture 13 are due to Alofi and Dukes. Their sibling item ii concerns unimodality, and Question 6 concerns the total count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6399658d4de2fde911c491c153cf9fadca7d5546a0ea306c3c58354c4ddf8d4b",
+  "repository": "lean4human/L4H-20261211-012021-97C2-CompleteBipartiteLackingPolynomialLogConcavity",
+  "reviewer_operation": "site-review-jqqXSQZ5aoo3zRcImIz2c1xWFwTbKjnxiHAXjeN-vrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture on page nine, the log-concavity definition on page eight, and the graph and configuration definitions on pages two to four together determine the entire obligation. The audit covers the size and sink convention, the stable domain, the single compatible orientation, the total lacking exponent, counting each recurrent configuration once, the inequality with its original direction, and the equivalence at the degree boundary. Theorem 12 gives the two special families within the quantifiers. The separate unimodality claim and the total-count comparison have distinct conclusions and registrations.",
+  "source_digest": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8",
+  "target_id": "proposition"
+}
