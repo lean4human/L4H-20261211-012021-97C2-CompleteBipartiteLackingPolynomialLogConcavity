@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n\\ge 2$ be integers. Let $G=K_{m,n}$ have bipartition $A\\sqcup B$ with $|A|=m$ and $|B|=n$, and fix a sink $s\\in A$.",
+      "id": "graph-and-sink",
+      "lean_fragment": "∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n      let Config : Type := (Fin (m - 1) → Fin n) × (Fin n → Fin m)\n      let recurrent : Config → Prop := fun c =>\n        ∃ orient : Option (Fin (m - 1)) → Fin n → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A stable configuration is an assignment $c$ of nonnegative integers to the non-sink vertices such that $0\\le c(v)<d(v)$ for every $v\\in V\\setminus\\{s\\}$.",
+      "id": "stable-configurations",
+      "lean_fragment": "let Config : Type := (Fin (m - 1) → Fin n) × (Fin n → Fin m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a configuration is stochastically recurrent if there exists an orientation $O$ of all edges of $G$ satisfying\n$$\\operatorname{in}_O(v)\\ge d(v)-c(v)\\qquad\\text{for every }v\\in V\\setminus\\{s\\},$$\nwhere $\\operatorname{in}_O(v)$ is the number of edges oriented into $v$.",
+      "id": "stochastic-recurrence",
+      "lean_fragment": "∃ orient : Option (Fin (m - 1)) → Fin n → Bool,\n          (∀ i : Fin (m - 1),\n            ((Finset.univ : Finset (Fin n)).filter\n              (fun j => orient (some i) j = true)).card ≤ (c.1 i : ℕ)) ∧\n          (∀ j : Fin n,\n            ((Finset.univ : Finset (Option (Fin (m - 1)))).filter\n              (fun i => orient i j = false)).card ≤ (c.2 j : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the total lacking number and the lacking polynomial by\n$$\\ell(c)=\\sum_{v\\in V\\setminus\\{s\\}}(d(v)-c(v)-1),\\qquad L_{m,n}(x)=\\sum_{c\\in\\operatorname{Sto}(G)}x^{\\ell(c)}.$$",
+      "id": "total-lacking-number",
+      "lean_fragment": "let lacking : Config → ℕ := fun c =>\n        (Finset.univ : Finset (Fin (m - 1))).sum (fun i => n - (c.1 i : ℕ) - 1) +\n          (Finset.univ : Finset (Fin n)).sum (fun j => m - (c.2 j : ℕ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $k$, write $a_k=[x^k]L_{m,n}(x)$, and let $D=\\deg L_{m,n}$.",
+      "id": "coefficient-count",
+      "lean_fragment": "let coeff : ℕ → ℕ := fun k =>\n        ((Finset.univ : Finset Config).filter (fun c => recurrent c ∧ lacking c = k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 13(i) asserts that for every pair of integers $m,n\\ge 2$, the coefficient sequence of $L_{m,n}(x)$ is log-concave. Prove that for every integer $k$ with $0<k<D$,\n$$a_k^2\\ge a_{k-1}a_{k+1}.$$",
+      "id": "adjacent-coefficient-inequality",
+      "lean_fragment": "∀ k : ℕ, 0 < k → coeff (k - 1) * coeff (k + 1) ≤ coeff k * coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Coefficients at indices greater than $D$ are zero. Thus the same inequality may equivalently be required for all positive integers $k$, since $a_{k+1}=0$ when $k\\ge D$.",
+      "id": "zero-extension",
+      "lean_fragment": "((Finset.univ : Finset Config).filter (fun c => recurrent c ∧ lacking c = k)).card\n      ∀ k : ℕ, 0 < k → coeff (k - 1) * coeff (k + 1) ≤ coeff k * coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source proves the special cases $m=2$ or $n=2$ in Theorem 12. The conjecture covers the entire range $m,n\\ge 2$.",
+      "id": "scope-of-special-cases",
+      "lean_fragment": "∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n      let Config : Type := (Fin (m - 1) → Fin n) × (Fin n → Fin m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a69511e360451af71650093af2e658c6dc9f3aa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts compatible stable configurations by their total lacking number and asks whether the square of every interior coefficient is at least the product of its two neighbours. Counting by index gives the usual zero coefficients beyond the degree.",
+      "credit": "Amal Alofi and Mark Dukes posed Conjecture 13 item i in their November 2024 preprint and established the two families with a part of size two in Theorem 12. They credit Y. Chan, J.-F. Marckert and T. Selig for the stochastic sandpile model, the orientation criterion and the lacking polynomial.",
+      "motivation": "The lacking polynomial records how far stochastically recurrent configurations are from the maximally stable configuration. Alofi and Dukes ask whether the log-concavity they established when one part has size two persists for all complete bipartite graphs with both parts of size at least two and the sink fixed in the first part.",
+      "statement": "Let $m,n\\ge 2$ be integers. Let $G=K_{m,n}$ have bipartition $A\\sqcup B$ with $|A|=m$ and $|B|=n$, and fix a sink $s\\in A$. Write $V$ for its vertex set and $d(v)$ for the degree of vertex $v$.\n\nA stable configuration is an assignment $c$ of nonnegative integers to the non-sink vertices such that $0\\le c(v)<d(v)$ for every $v\\in V\\setminus\\{s\\}$. Such a configuration is stochastically recurrent if there exists an orientation $O$ of all edges of $G$ satisfying\n$$\\operatorname{in}_O(v)\\ge d(v)-c(v)\\qquad\\text{for every }v\\in V\\setminus\\{s\\},$$\nwhere $\\operatorname{in}_O(v)$ is the number of edges oriented into $v$. Let $\\operatorname{Sto}(G)$ denote the set of stochastically recurrent configurations.\n\nDefine the total lacking number and the lacking polynomial by\n$$\\ell(c)=\\sum_{v\\in V\\setminus\\{s\\}}(d(v)-c(v)-1),\\qquad L_{m,n}(x)=\\sum_{c\\in\\operatorname{Sto}(G)}x^{\\ell(c)}.$$\nFor each nonnegative integer $k$, write $a_k=[x^k]L_{m,n}(x)$, and let $D=\\deg L_{m,n}$.\n\nConjecture 13(i) asserts that for every pair of integers $m,n\\ge 2$, the coefficient sequence of $L_{m,n}(x)$ is log-concave. Prove that for every integer $k$ with $0<k<D$,\n$$a_k^2\\ge a_{k-1}a_{k+1}.$$",
+      "title": "Alofi–Dukes conjecture on log-concavity of complete bipartite lacking polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标按总亏缺数对具有相容定向的稳定配置计数，要求每个内部系数的平方至少等于左右相邻系数的乘积。按下标计数也自然给出高于多项式次数的零系数。",
+      "credit": "Amal Alofi 和 Mark Dukes 在二〇二四年十一月的预印本中提出猜想十三第一项，并在定理十二中证明一部恰有两个顶点的两族。论文将随机沙堆模型、相容定向判据和亏缺多项式归功于 Y. Chan、J.-F. Marckert 和 T. Selig。",
+      "motivation": "亏缺多项式记录随机复发配置与最大稳定配置之间的总亏缺数。Alofi 和 Dukes 证明了一部恰有两个顶点时的对数凹性，并猜想当两部各至少有两个顶点且汇点固定在第一部时，结论对全部完全二部图成立。",
+      "statement": "设 $m,n\\ge 2$ 为整数。令 $G=K_{m,n}$ 为完全二部图，二部划分为 $A\\sqcup B$，其中 $|A|=m$、$|B|=n$，固定汇点 $s\\in A$。记其顶点集为 $V$，顶点 $v$ 的度数为 $d(v)$。\n\n稳定配置 $c$ 为非汇点上的非负整数赋值，满足对每个 $v\\in V\\setminus\\{s\\}$ 均有 $0\\le c(v)<d(v)$。若存在对 $G$ 的全部边的一个定向 $O$，使得\n$$\\operatorname{in}_O(v)\\ge d(v)-c(v)\\qquad(v\\in V\\setminus\\{s\\}),$$\n则称该稳定配置为随机复发配置，其中 $\\operatorname{in}_O(v)$ 表示指向顶点 $v$ 的边数。记随机复发配置的集合为 $\\operatorname{Sto}(G)$。\n\n定义总亏缺数及亏缺多项式\n$$\\ell(c)=\\sum_{v\\in V\\setminus\\{s\\}}(d(v)-c(v)-1),\\qquad L_{m,n}(x)=\\sum_{c\\in\\operatorname{Sto}(G)}x^{\\ell(c)}.$$\n对每个非负整数 $k$，记 $a_k=[x^k]L_{m,n}(x)$，并令 $D=\\deg L_{m,n}$。\n\n猜想 13(i) 断言，对所有整数 $m,n\\ge 2$，$L_{m,n}(x)$ 的系数序列均为对数凹的。证明对每个满足 $0<k<D$ 的整数 $k$，均有\n$$a_k^2\\ge a_{k-1}a_{k+1}.$$",
+      "title": "Alofi–Dukes 完全二部图亏缺多项式的对数凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012021-97C2-CompleteBipartiteLackingPolynomialLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient comes from the unique maximal stable configuration. Index zero is excluded from comparisons, and at the degree and above the next coefficient is zero.",
+    "correspondence": {
+      "conclusion": "At every interior index the squared coefficient is at least the product of its immediate neighbours. The result is universally quantified over the graph sizes.",
+      "correspondence": "Optional indices include the first-part sink in the orientation domain. Filter cardinalities give outgoing degrees and coefficient counts. Natural subtraction used for the exponent and the predecessor is exact under the respective bounds.",
+      "definitions": "A stable configuration is bounded by the degree at every non-sink vertex. Recurrence means compatibility with one orientation of all edges. The total lacking number gives the exponent, and coefficients count configurations with that exponent.",
+      "hypotheses": "Both part sizes are integers of at least two and the sink is in the first part. The finite configuration values incorporate the degree bounds. One orientation must serve both sets of non-sink vertices.",
+      "reviewer": "site-review-jqqXSQZ5aoo3zRcImIz2c1xWFwTbKjnxiHAXjeN-vrY",
+      "scope": "The target covers all of Conjecture 13 item i, including the two families already proved in Theorem 12. Item ii has its own unimodality conclusion and Question 6 compares only total counts.",
+      "source_statement": "Page nine of the fixed Alofi and Dukes preprint states Conjecture 13 item i for every pair of part sizes at least two. The definition on page eight specifies the adjacent coefficient inequality for all interior indices."
+    },
+    "dependencies": "The mathematical specification uses Definition 1, Theorem 2, Definition 3, Proposition 4, and the page eight definition of log-concavity. The frozen definition imports Mathlib and implements the finite counts directly.",
+    "domains": "Graph sizes and coefficient indices are natural numbers. Stable configurations are finite functions into the strict nonnegative degree ranges, and orientations are Boolean functions on all cross pairs.",
+    "nonvacuity": "The graph family contains the pair of sizes two and three, whose quadratic in Table 2 has an interior comparison. The maximal stable configuration is recurrent in all allowed graphs using the orientation from the sink to the second part and from the second part to the other first-part vertices.",
+    "preparer": "site-publication-7a69511e360451af71650093af2e658c6dc9f3aa",
+    "reviewer": "site-review-jqqXSQZ5aoo3zRcImIz2c1xWFwTbKjnxiHAXjeN-vrY",
+    "source_sha256": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8",
+    "target_digest": "699092002e507bea98443444e8535ba038ee65bfd44a162da1681ee7e316d97d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amal Alofi",
+      "Mark Dukes"
+    ],
+    "locator": "Alofi and Dukes, arXiv:2411.02667v1, page 9, Conjecture 13(i). Definition 3 and Proposition 4 on page 3, and the definition of log-concavity on page 8.",
+    "path": "README.md",
+    "prior_credit": "Alofi and Dukes posed the conjecture in their 2024 preprint and proved the two families having a part of size two in Theorem 12. They attribute the stochastic sandpile model, the orientation criterion and the lacking polynomial to Chan, Marckert and Selig (2013).",
+    "revision": "7a69511e360451af71650093af2e658c6dc9f3aa",
+    "sha256": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8"
+  },
+  "source_digest": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8",
+  "sources": {
+    "README.md": {
+      "sha256": "2709feb350548b199fe0fba3f494f8f9caf217c50751752a05b6cb13f94ed9d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n      let Config : Type := (Fin (m - 1) → Fin n) × (Fin n → Fin m)\n      let recurrent : Config → Prop := fun c =>\n        ∃ orient : Option (Fin (m - 1)) → Fin n → Bool,\n          (∀ i : Fin (m - 1),\n            ((Finset.univ : Finset (Fin n)).filter\n              (fun j => orient (some i) j = true)).card ≤ (c.1 i : ℕ)) ∧\n          (∀ j : Fin n,\n            ((Finset.univ : Finset (Option (Fin (m - 1)))).filter\n              (fun i => orient i j = false)).card ≤ (c.2 j : ℕ))\n      let lacking : Config → ℕ := fun c =>\n        (Finset.univ : Finset (Fin (m - 1))).sum (fun i => n - (c.1 i : ℕ) - 1) +\n          (Finset.univ : Finset (Fin n)).sum (fun j => m - (c.2 j : ℕ) - 1)\n      let coeff : ℕ → ℕ := fun k =>\n        ((Finset.univ : Finset Config).filter (fun c => recurrent c ∧ lacking c = k)).card\n      ∀ k : ℕ, 0 < k → coeff (k - 1) * coeff (k + 1) ≤ coeff k * coeff k\n",
+    "state": "preparing",
+    "target_digest": "699092002e507bea98443444e8535ba038ee65bfd44a162da1681ee7e316d97d"
+  },
+  "target_id": "proposition"
+}
